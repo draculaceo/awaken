@@ -137,11 +137,10 @@ export function Community({ name }: { name: string }) {
         </div>
       ) : (
         <ul className="mt-6 grid gap-4">
-          {visible.map((p, i) => (
+          {visible.map((p) => (
             <li key={p.id}>
               <PostCard
                 post={p}
-                tone={i}
                 onLike={() => toggleLike(p.id)}
                 onComment={() => addComment(p.id)}
               />
@@ -163,12 +162,10 @@ export function Community({ name }: { name: string }) {
 
 function PostCard({
   post,
-  tone,
   onLike,
   onComment,
 }: {
   post: Post
-  tone: number
   onLike: () => void
   onComment: () => void
 }) {
